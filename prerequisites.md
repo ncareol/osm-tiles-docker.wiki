@@ -2,7 +2,7 @@
 
 ### [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/)
 
-Install **Docker** via **yum** and **Docker Compose** by downloading it as a shell script.
+Install **Docker** via **yum**. Install **Docker Compose** by downloading it as a shell script.
 
 #### RHEL 6
 
@@ -64,7 +64,7 @@ osm:
     - ./docker/osm/postgresql:/var/lib/postgresql
     # keep OSM tiles on host:
     - ./docker/mod_tile:/var/lib/mod_tile
-    # mount OSM data file into Docker container
+    # mount OSM data file from host into Docker container
     - ./planet-latest.osm.pbf:/tmp/planet-latest.osm.pbf
   environment:
     OSM_IMPORT_FILE: '/tmp/planet-latest.osm.pbf'
