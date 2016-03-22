@@ -1,6 +1,6 @@
 # OSM Tiles: Prerequisites
 
-### Docker and [Docker Compose](https://docs.docker.com/compose/)
+### [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/)
 
 Install **Docker** via **yum** and **Docker Compose** by downloading it as a shell script.
 
@@ -52,7 +52,7 @@ You can either:
 
 ## Configure Docker Compose
 
-**Docker Compose** uses a configuration file, `docker-compose.yml`, to allow **Docker** commands to be executed in a shorter and friendlier syntax, among other things.
+[Docker Compose](https://docs.docker.com/compose/) uses a configuration file, `docker-compose.yml`, to allow **Docker** commands to be executed in a shorter and friendlier syntax, among other things.
 
 Configure `docker-compose.yml` to provide a service named `osm` that is based on our `osm-tiles` image, w/ volume mounts to persist data to the host system and environment variables that will be passed to the running instance of the image:
 
