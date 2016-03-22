@@ -1,5 +1,5 @@
 # OSM-Tiles Documentation
 
-- [Prerequisites](prerequisites.md)
+- [Prerequisites](prerequisites)
 - [Import](import.md)
 - [Render](render.md)
