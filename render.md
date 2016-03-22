@@ -23,7 +23,6 @@ $ docker-compose run osm render
 Tiles can be demonstrated by serving an OpenLayers-based `index.html` that loads tiles that are served by Apache and `mod_tile` running in the Docker container.
 
 ```sh
-$ docker-compose
 $ docker-compose up osm
 ```
 

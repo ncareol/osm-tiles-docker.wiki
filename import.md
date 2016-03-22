@@ -39,7 +39,7 @@ Importing OSM data is performed by the `import` command.
 
 <https://github.com/openstreetmap/osm2pgsql/blob/master/options.cpp>
 
->        -C|--cache       Use up to this many MB for caching nodes (default: 800)\n\
+>        -C|--cache       Use up to this many MB for caching nodes (default: 800)
 
 ```sh
 $ docker-compose run osm import
