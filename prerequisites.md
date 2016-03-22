@@ -1,0 +1,77 @@
+# OSM Tiles: Prerequisites
+
+### Docker and [Docker Compose](https://docs.docker.com/compose/)
+
+Install **Docker** via **yum** and **Docker Compose** by downloading it as a shell script.
+
+#### RHEL 6
+
+Install **Docker** `1.7.1`, the latest version in **RHEL 6**, and **Docker Compose** `1.5.2`, the latest version compatible w/ **Docker** `1.7.1`.
+
+```sh
+sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
+sudo yum clean  all
+sudo yum --disablerepo="epel" update  nss
+sudo yum update
+sudo yum install docker-io
+sudo groupadd docker # optional
+sudo service docker start
+
+curl -L https://github.com/docker/compose/releases/download/1.5.2/docker-compose-`uname -s`-`uname -m` > /tmp/docker-compose
+chmod +x /tmp/docker-compose
+sudo mv /tmp/docker-compose /usr/bin/docker-compose
+```
+
+#### RHEL 7
+
+Install the latest versions of **Docker** and **Docker Compose**
+
+```sh
+sudo yum install docker
+sudo chkconfig docker on # should not be needed
+sudo service docker start
+
+curl -L https://github.com/docker/compose/releases/download/1.6.2/docker-compose-`uname -s`-`uname -m` > /tmp/docker-compose
+chmod +x /tmp/docker-compose
+sudo mv /tmp/docker-compose /usr/bin/docker-compose
+```
+
+### Docker Privileges
+
+**Docker** provides `root` access to the file system, and should be handled accordingly, *cf.* <http://reventlov.com/advisories/using-the-docker-command-to-root-the-host>.
+
+You can either:
+
+1. Prefix `docker` and `docker-compose` commands w/ `sudo`
+2. Or add a `docker` group and add your user to it.
+
+   ```sh
+    sudo groupadd docker
+    sudo usermod -aG docker youruser
+   ```
+
+## Configure Docker Compose
+
+**Docker Compose** uses a configuration file, `docker-compose.yml`, to allow **Docker** commands to be executed in a shorter and friendlier syntax, among other things.
+
+Configure `docker-compose.yml` to provide a service named `osm` that is based on our `osm-tiles` image, w/ volume mounts to persist data to the host system and environment variables that will be passed to the running instance of the image:
+
+```yaml
+osm:
+  image: ncareol/osm-tiles:0.1.6
+  volumes:
+    # keep postgresql database files on host:
+    - ./docker/osm/postgresql:/var/lib/postgresql
+    # keep OSM tiles on host:
+    - ./docker/mod_tile:/var/lib/mod_tile
+    # mount OSM data file into Docker container
+    - ./planet-latest.osm.pbf:/tmp/planet-latest.osm.pbf
+  environment:
+    OSM_IMPORT_FILE: '/tmp/planet-latest.osm.pbf'
+    OSM_IMPORT_CACHE: '900'
+    OSM_MAX_ZOOM: '12'
+    OSM_RENDER_FORCE: 'false'
+  ports:
+    - '8000:80'
+  command: 'startservices'
+```

@@ -1,0 +1,32 @@
+# OSM Tiles: Render
+
+Tile rendering is performed by the `render` command.
+
+## Overwrite existing files?
+
+If you do not want to overwrite existing tiles, set `OSM_RENDER_FORCE` to `'false'`. If you have previously generated some tiles in this set and do not want to repeat their generation / duplicate prior effect, set `OSM_RENDER_FORCE=false`
+
+>  By default, the --force flag, 'render tiles even if they seem current' is passed to `render_list`. This can be disabled by setting the setting the `OSM_RENDER_FORCE` environment variable to false.
+
+## Set Maximum Zoom Level
+
+The `render` command will render tiles up to and including the zoom level set by the environment variable `OSM_MAX_ZOOM`.
+
+## Render Tiles
+
+```sh
+$ docker-compose run osm render
+```
+
+## Test tiles
+
+Tiles can be demonstrated by serving an OpenLayers-based `index.html` that loads tiles that are served by Apache and `mod_tile` running in the Docker container.
+
+```sh
+$ docker-compose
+$ docker-compose up osm
+```
+
+Then load port `8000` on the host on which this is running in a web browser, *e.g.* if this is running on your machine: open <http://localhost:8000>
+
+If this is running on `hercules.eol.ucar.edu`, open: <http://hercules.eol.ucar.edu:8000>
