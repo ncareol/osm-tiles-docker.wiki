@@ -59,7 +59,7 @@ Configure `docker-compose.yml` to provide a service named `osm` that is based on
 
 ```yaml
 osm:
-  image: ncareol/osm-tiles:0.1.6
+  image: ncareol/osm-tiles
   volumes:
     # keep postgresql database files on host in ./docker/osm:
     - ./docker/osm/postgresql:/var/lib/postgresql
