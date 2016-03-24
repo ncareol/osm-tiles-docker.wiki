@@ -1,12 +1,12 @@
 # OSM Tiles: Prerequisites
 
-### [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/)
+## [Docker](https://www.docker.com/)
 
-Install **Docker** via **yum**. Install **Docker Compose** by downloading it as a shell script.
+Install **Docker** via **yum**.
 
-#### RHEL 6
+### RHEL 6
 
-Install **Docker** `1.7.1`, the latest version in **RHEL 6**, and **Docker Compose** `1.5.2`, the latest version compatible w/ **Docker** `1.7.1`.
+Install **Docker** `1.7.1`, the latest version in **RHEL 6**.
 
 ```sh
 sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
@@ -14,26 +14,17 @@ sudo yum clean  all
 sudo yum --disablerepo="epel" update  nss
 sudo yum update
 sudo yum install docker-io
-sudo groupadd docker # optional
 sudo service docker start
-
-curl -L https://github.com/docker/compose/releases/download/1.5.2/docker-compose-`uname -s`-`uname -m` > /tmp/docker-compose
-chmod +x /tmp/docker-compose
-sudo mv /tmp/docker-compose /usr/bin/docker-compose
 ```
 
-#### RHEL 7
+### RHEL 7
 
-Install the latest versions of **Docker** and **Docker Compose**.
+Install **Docker** `1.8.2`, the latest version in **RHEL 7**. 
 
 ```sh
 sudo yum install docker
 sudo systemctl start  docker.service
 sudo systemctl enable docker
-
-curl -L https://github.com/docker/compose/releases/download/1.6.2/docker-compose-`uname -s`-`uname -m` > /tmp/docker-compose
-chmod +x /tmp/docker-compose
-sudo mv /tmp/docker-compose /usr/bin/docker-compose
 ```
 
 ### Docker Privileges
@@ -50,7 +41,17 @@ You can either:
     sudo usermod -aG docker `whoami`
    ```
 
-## Configure Docker Compose
+## [Docker Compose](https://docs.docker.com/compose/)
+
+Install **Docker Compose** by downloading it as a shell script. **Docker Compose** `1.5.2` is the latest version compatible w/ **Docker** `1.7.1` and `1.8.2`, which are currently the latest respective versions in **RHEL 6** and **7**.
+
+```sh
+curl -L https://github.com/docker/compose/releases/download/1.5.2/docker-compose-`uname -s`-`uname -m` > /tmp/docker-compose
+chmod +x /tmp/docker-compose
+sudo mv /tmp/docker-compose /usr/bin/docker-compose
+```
+
+### Configure Docker Compose
 
 [Docker Compose](https://docs.docker.com/compose/) uses a configuration file, `docker-compose.yml`, to allow **Docker** commands to be executed in a shorter and friendlier syntax, among other things.
 
