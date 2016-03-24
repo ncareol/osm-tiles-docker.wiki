@@ -24,7 +24,7 @@ sudo mv /tmp/docker-compose /usr/bin/docker-compose
 
 #### RHEL 7
 
-Install the latest versions of **Docker** and **Docker Compose**
+Install the latest versions of **Docker** and **Docker Compose**.
 
 ```sh
 sudo yum install docker
@@ -47,7 +47,7 @@ You can either:
 
    ```sh
     sudo groupadd docker
-    sudo usermod -aG docker youruser
+    sudo usermod -aG docker `whoami`
    ```
 
 ## Configure Docker Compose
