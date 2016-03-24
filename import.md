@@ -33,7 +33,7 @@ $ md5sum -c planet-latest.osm.pbf.md5
 
 Importing **OSM** data is performed by the `import` command.
 
-Caching can improve the performance of `import`. Cache is configured via the `OSM_IMPORT_CACHE` environment variable. The value is specified in units of `MB`, and values between 15-80% of available memory are recommended, but should take into consideration usage by other applications on the system. Specifying more memory than the system as available will result in an error. For further details, see:
+Caching can improve the performance of `import`. Cache is configured via the `OSM_IMPORT_CACHE` environment variable. The value is specified in units of `MB`, and values between 15-80% of available memory are recommended, but should take into consideration usage by other applications on the system. Specifying more memory than the system has available will result in an error. For further details, see:
 
 - <http://wiki.openstreetmap.org/wiki/Osm2pgsql#Parameters>
 - <https://github.com/openstreetmap/osm2pgsql/blob/master/options.cpp>
