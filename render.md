@@ -14,6 +14,20 @@ The `render` command will render tiles up to and including the zoom level set by
 
 ## Render Tiles
 
+### Prepare `/var/lib/mod_tile`
+
+Ensure that the tile directory exists and has write permission for the **Docker** container's `www-data` user:
+
+```sh
+$ docker-compose run osm bash
+docker # mkdir -p /var/lib/mod_tile/default
+docker # chown www-data /var/lib/mod_tile/default
+```
+
+Exit the container's invocation of `bash` by pressing `ctrl-d`.
+
+### Render
+
 ```sh
 $ docker-compose run osm render
 ```
