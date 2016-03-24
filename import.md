@@ -43,3 +43,9 @@ To import data, run the `import` function:
 ```sh
 $ docker-compose run osm import
 ```
+
+<hr/>
+
+[&laquo; Previous: Prerequisites](prerequisites)
+| [Home](Home)
+| [Next: Render &raquo;](render)

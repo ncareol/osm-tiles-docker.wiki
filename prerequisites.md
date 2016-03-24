@@ -76,3 +76,8 @@ osm:
     - '8000:80'
   command: 'startservices'
 ```
+
+<hr/>
+
+[Home](Home)
+| [Next: Prerequisites &raquo;](prerequisites)
