@@ -77,6 +77,8 @@ osm:
   command: 'startservices'
 ```
 
+For complete details on **Docker-Compose** file configuration, see the [Compose file referencee](https://docs.docker.com/compose/compose-file/).
+
 <hr/>
 
 [Home](Home)
