@@ -61,10 +61,10 @@ Configure `docker-compose.yml` to provide a service named `osm` that is based on
 osm:
   image: ncareol/osm-tiles:0.1.6
   volumes:
-    # keep postgresql database files on host:
+    # keep postgresql database files on host in ./docker/osm:
     - ./docker/osm/postgresql:/var/lib/postgresql
-    # keep OSM tiles on host:
-    - ./docker/mod_tile:/var/lib/mod_tile
+    # keep OSM tiles on host in ./docker/osm:
+    - ./docker/osm/mod_tile:/var/lib/mod_tile
     # mount OSM data file from host into Docker container
     - ./planet-latest.osm.pbf:/tmp/planet-latest.osm.pbf
   environment:
