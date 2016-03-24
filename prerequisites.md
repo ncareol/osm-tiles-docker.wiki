@@ -19,7 +19,7 @@ sudo service docker start
 
 ### RHEL 7
 
-Install **Docker** `1.8.2`, the latest version in **RHEL 7**. 
+Install **Docker** `1.8.2`, the latest version in **RHEL 7**.
 
 ```sh
 sudo yum install docker
@@ -74,7 +74,7 @@ osm:
     OSM_RENDER_FORCE: 'false'
   ports:
     - '8000:80'
-  command: 'startservices'
+  command: 'startweb'
 ```
 
 For complete details on **Docker-Compose** file configuration, see the [Compose file reference](https://docs.docker.com/compose/compose-file/).
