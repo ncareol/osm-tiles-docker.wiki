@@ -28,8 +28,8 @@ Install the latest versions of **Docker** and **Docker Compose**.
 
 ```sh
 sudo yum install docker
-sudo chkconfig docker on # should not be needed
-sudo service docker start
+sudo systemctl start  docker.service
+sudo systemctl enable docker
 
 curl -L https://github.com/docker/compose/releases/download/1.6.2/docker-compose-`uname -s`-`uname -m` > /tmp/docker-compose
 chmod +x /tmp/docker-compose
