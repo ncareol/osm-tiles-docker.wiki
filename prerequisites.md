@@ -82,4 +82,4 @@ For complete details on **Docker-Compose** file configuration, see the [Compose 
 <hr/>
 
 [Home](Home)
-| [Next: Prerequisites &raquo;](prerequisites)
+| [Next: Import &raquo;](import)
