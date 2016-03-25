@@ -46,7 +46,8 @@ You can either:
 Install **Docker Compose** by downloading it as a shell script. **Docker Compose** `1.5.2` is the latest version compatible w/ **Docker** `1.7.1` and `1.8.2`, which are currently the latest respective versions in **RHEL 6** and **7**.
 
 ```sh
-curl -L https://github.com/docker/compose/releases/download/1.5.2/docker-compose-`uname -s`-`uname -m` > /tmp/docker-compose
+curl -L https://github.com/docker/compose/releases/download/1.5.2/docker-compose-`uname -s`-`uname -m` \
+  > /tmp/docker-compose
 chmod +x /tmp/docker-compose
 sudo mv /tmp/docker-compose /usr/bin/docker-compose
 ```
