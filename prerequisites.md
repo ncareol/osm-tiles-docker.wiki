@@ -80,6 +80,15 @@ osm:
 
 For complete details on **Docker-Compose** file configuration, see the [Compose file reference](https://docs.docker.com/compose/compose-file/).
 
+#### SELinux
+
+If SELinux is set to `enforcing` (see `/etc/selinux/config`), you will need to add `:z` to volumes that need to be writable, in this case:
+
+```yaml
+    - ./docker/osm/postgresql:/var/lib/postgresql:z
+    - ./docker/osm/mod_tile:/var/lib/mod_tile:z
+```
+
 <hr/>
 
 [Home](Home)
