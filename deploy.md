@@ -58,3 +58,7 @@ sudo tar xvf ~/mod_tile.tar
 ```
 
 This should deploy `~/mod_tile.tar` into `/var/lib/mod_tile.pregenerated/default`. Since `/var/lib/mod_tile` was symbolically linked to `/var/lib/mod_tile.pregenerated`, **Apache**'s `mod_tile` module should now be serving tiles from its default location.
+
+[&laquo; Previous: Render Tiles](render)
+
+| [Home](Home)

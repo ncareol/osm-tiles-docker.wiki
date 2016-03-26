@@ -5,6 +5,7 @@ The [`ncareol/osm-tiles`](https://hub.docker.com/r/ncareol/osm-tiles/) **Docker*
 1. [Prerequisites](prerequisites)
 2. [Importing OSM Data](import)
 3. [Rendering Tiles](render)
+4. [Deploying Tiles](deploy)
 
 For further usage details, run the image w/ no arguments to display `help` output:
 

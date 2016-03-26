@@ -46,4 +46,8 @@ If this is running on `hercules.eol.ucar.edu`, open: <http://hercules.eol.ucar.e
 
 <hr/>
 
-[&laquo; Previous: Import](import) | [Home](Home)
+[&laquo; Previous: Import](import)
+
+| [Home](Home)
+
+| [Next: Deploy Tiles &raquo;](deploy)
