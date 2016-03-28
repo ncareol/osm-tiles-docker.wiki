@@ -80,6 +80,20 @@ osm:
 
 For complete details on **Docker-Compose** file configuration, see the [Compose file reference](https://docs.docker.com/compose/compose-file/).
 
+#### File Location and Volumes
+
+Place the `docker-compose.yml` file in a directory from which you want to / can run the **Docker Compose** commands described in the instructions that follow. Some possible locations include:
+
+- `/tmp`
+- `~/`
+- `~/osm-tiles`
+
+As configured above in the `volumes` section, commands will read and write from the directory in which the `docker-compose.yml` file is located and from which the **Docker Compose** commands are invoked. **For importing the entire planet, this disk partition should have several hundred `GB` of free space**: tens of `GB`s for the **OSM** file, `~400` `GB` for the **Postgresql** database, tens of `GB` for tiles when rendering up to zoom levels `12` or `13`.
+
+There are several options for configuring `volumes` and the configuration provided here is a most basic example. For further options, see the official documentation for [**Docker** volumes](https://docs.docker.com/engine/userguide/containers/dockervolumes/) and [**Docker-Compose**'s volume configuration](https://docs.docker.com/compose/compose-file/#volumes-volume-driver).
+
+One suggested enhancement is to place the **OSM** file and **Postgresql** database on separate disks, so that one disk is reading the **OSM** file and another disk is writing the **Postgresql** database, rather than having a single disk as a potential bottleneck while handling both read and write operations.
+
 #### SELinux
 
 If SELinux is set to `enforcing` (see `/etc/selinux/config`), you will need to add `:z` to volumes that need to be writable, in this case:
