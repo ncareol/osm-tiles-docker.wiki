@@ -96,7 +96,13 @@ As configured above in the `volumes` section, commands will read and write from 
 
 There are several options for configuring `volumes` and the configuration provided here is a most basic example. For further options, see the official documentation for [**Docker** volumes](https://docs.docker.com/engine/userguide/containers/dockervolumes/) and [**Docker-Compose**'s volume configuration](https://docs.docker.com/compose/compose-file/#volumes-volume-driver).
 
-One suggested enhancement is to place the **OSM** file and **Postgresql** database on separate disks, so that one disk is reading the **OSM** file and another disk is writing the **Postgresql** database, rather than having a single disk as a potential bottleneck while handling both read and write operations.
+One suggested enhancement is to place the **OSM** file and **Postgresql** database on separate disks, so that one disk is reading the **OSM** file and another disk is writing the **Postgresql** database, rather than having a single disk as a potential bottleneck while handling both read and write operations. If `/home` and `/mnt/data` partitions are provided by separate disks and the **OSM** data is in `~/ads`, then the configuration might look like:
+
+```yaml
+  volumes:
+    - /home/ads/planet-latest.osm.pbf:/tmp/planet-latest.osm.pbf
+    - /mnt/data/docker/osm/postgresql:/var/lib/postgresql
+```
 
 #### SELinux
 
