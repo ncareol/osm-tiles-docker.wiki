@@ -2,13 +2,9 @@
 
 Tile rendering is performed by the `render` command.
 
-## Environment Variables
-
-Environment variables are set under the `environment` key of [`docker-compose.yml`](prerequisites#configure-docker-compose); for further details re: managing environment variables w/ **Docker Compose**, see the [official documentation](https://docs.docker.com/compose/compose-file/#environment).
-
 ## Overwrite existing files?
 
-Whether or not existing tiles are overwritten is determined by the setting of the `OSM_RENDER_FORCE` environment variable.
+Whether or not existing tiles are overwritten is determined by the setting of the `OSM_RENDER_FORCE` environment variable <sup>[1](#environment-variables)</sup>.
 
 If you do not want to overwrite existing tiles, set `OSM_RENDER_FORCE` to `'false'`. If you have previously generated some tiles in this set and do not want to repeat their generation / duplicate prior effect, set `OSM_RENDER_FORCE=false`
 
@@ -51,6 +47,12 @@ $ docker-compose up osm
 Then load port `8000` on the host on which this is running in a web browser, *e.g.* if this is running on your machine: open <http://localhost:8000>
 
 If this is running on `hercules.eol.ucar.edu`, open: <http://hercules.eol.ucar.edu:8000>
+
+<a name='environment-variables'>
+## [1] Environment Variables
+</a>
+
+Environment variables are set under the `environment` key of [`docker-compose.yml`](prerequisites#configure-docker-compose); for further details re: managing environment variables w/ **Docker Compose**, see the [official documentation](https://docs.docker.com/compose/compose-file/#environment).
 
 <hr/>
 
