@@ -8,7 +8,11 @@ Environment variables are set under the `environment` key of [`docker-compose.ym
 
 ## Overwrite existing files?
 
+Whether or not existing tiles are overwritten is determined by the setting of the `OSM_RENDER_FORCE` environment variable.
+
 If you do not want to overwrite existing tiles, set `OSM_RENDER_FORCE` to `'false'`. If you have previously generated some tiles in this set and do not want to repeat their generation / duplicate prior effect, set `OSM_RENDER_FORCE=false`
+
+From the image's [`help`](https://github.com/ncareol/osm-tiles-docker/blob/master/help.txt) documentation for the `import` command:
 
 >  By default, the --force flag, 'render tiles even if they seem current' is passed to `render_list`. This can be disabled by setting the setting the `OSM_RENDER_FORCE` environment variable to false.
 
