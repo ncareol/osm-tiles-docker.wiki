@@ -10,7 +10,7 @@ Here's an example using `tar`:
 
 ### Tar up tiles
 
-`cd` to the host directory that corresponds to the container's `/var/lib/mod_tile`. In the previous `docker-compose.yml`, this is mounted from the host's `./docker/osm/mod_tile`.
+`cd` to the host directory that corresponds to the container's `/var/lib/mod_tile`. In the previous [`docker-compose.yml`](prerequisites#configure-docker-compose), this is mounted from the host's `./docker/osm/mod_tile`.
 
 ```sh
 $ cd ./docker/osm/mod_tile
