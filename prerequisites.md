@@ -90,7 +90,7 @@ Place the `docker-compose.yml` file in a directory from which you want to / can 
 
 As configured above in the `volumes` section, commands will read and write from the directory in which the `docker-compose.yml` file is located and from which the **Docker Compose** commands are invoked. **For importing the entire planet, this disk partition should have several hundred `GB` of free space**:
 
-- tens of `GB`s for the **OSM** file
+- tens of `GB` for the **OSM** file
 - `~400` `GB` for the **Postgresql** database
 - tens of `GB` for tiles when rendering up to zoom levels `12` or `13`
 
@@ -106,7 +106,7 @@ One suggested enhancement is to place the **OSM** file and **Postgresql** databa
 
 #### SELinux
 
-If SELinux is set to `enforcing` (see `/etc/selinux/config`), you will need to add `:z` to volumes that need to be writable, in this case:
+If **SELinux** is set to `enforcing` (see `/etc/selinux/config`), you will need to add `:z` to volumes that need to be writable, in this case:
 
 ```yaml
     - ./docker/osm/postgresql:/var/lib/postgresql:z
